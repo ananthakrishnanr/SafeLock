@@ -1,0 +1,6 @@
+{
+  "name": "SafeLock — Digital Logic Combination Lock",
+  "description": "An interactive, gate-level digital combination lock simulation built with AND, OR, NOT, NAND, XOR, XNOR gates and D flip-flops.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

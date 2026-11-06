@@ -1,0 +1,6 @@
+{
+  "summary": "Updated visual QA and layout remediation plan keeping plain 0/1 SvgBitBadge pills compact (22px), scaling only longer labeled badges with Math.max(22, text.length * 7.8 + 14), auditing dense schematics (Comparator, Memory, Full Circuit View, and 4/5-NAND networks) for badge clearance, and noting items for live visual verification alongside all 9 self-tests.",
+  "updatedAt": "2026-11-06T06:46:19.288835943Z",
+  "requestFeedback": true,
+  "userFacing": true
+}
