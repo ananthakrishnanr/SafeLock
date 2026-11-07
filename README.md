@@ -540,7 +540,7 @@ It is a simulation of a gate-level design that could be built from 74HC chips wi
 
 Issues and pull requests are welcome. If you change anything in `src/logic/`, please make sure all **9 self-tests** still pass.
 
-**License:** MIT (replace with your preferred license and add a `LICENSE` file).
+**License:** MIT 
 
 **Author:** Ananthakrishnan R · Department of CYS, AVV Chennai
 
