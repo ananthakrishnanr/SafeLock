@@ -8,12 +8,6 @@
 ![Self--tests](https://img.shields.io/badge/self--tests-9%20passing-10b981)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-<!-- Replace the images below with your own screenshots (put them in /docs/screenshots) -->
-<p align="center">
-  <img src="docs/screenshots/main-lock.png" alt="SafeLock main lock card" width="320">
-  <img src="docs/screenshots/how-it-works.png" alt="How It Works panel" width="320">
-</p>
-
 ---
 
 ## Table of contents
@@ -409,8 +403,7 @@ The gate logic is **pure TypeScript with zero React dependencies**, so it can be
 │       ├── GateGuideModal.tsx       # Gate Guide popup
 │       ├── SecretCodeModal.tsx      # Change-passcode dialog
 │       └── RealValueBadges.tsx      # Shared pills, badges, tooltips, SVG wire badges
-├── docs/
-│   └── screenshots/                 # Images used in this README
+├── docs/                            # Design notes (planned: K-map derivations)
 └── README.md
 ```
 
@@ -429,8 +422,8 @@ The gate logic is **pure TypeScript with zero React dependencies**, so it can be
 
 ```bash
 # 1. Clone
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/ananthakrishnanr/SafeLock.git
+cd SafeLock
 
 # 2. Install dependencies
 npm install
@@ -549,7 +542,7 @@ Issues and pull requests are welcome. If you change anything in `src/logic/`, pl
 
 **License:** MIT (replace with your preferred license and add a `LICENSE` file).
 
-**Author:** `<your name>` · `<your college / course>`
+**Author:** Ananthakrishnan R · Department of CYS, AVV Chennai
 
 **Acknowledgements**
 - Course: **24CYS104, Computer Hardware and System Essentials**
