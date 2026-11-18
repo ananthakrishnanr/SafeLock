@@ -1,12 +1,30 @@
+<div align="center">
+
 # 🔐 SafeLock: a digital combination lock you can see thinking
 
-> A gate-level **finite state machine** that behaves like a real keypad lock (4-digit code, 3-strike lockout, admin reset) with an interactive web simulator that shows every gate, wire, and flip-flop working in real time.
+**A gate-level finite state machine that behaves like a real keypad lock (4-digit code, 3-strike lockout, admin reset), with an interactive web simulator that shows every gate, wire, and flip-flop working in real time.**
+
+<br />
+
+<a href="https://safelocks.netlify.app/">
+  <img src="https://img.shields.io/badge/%F0%9F%94%90%20SafeLock-Launch%20Live%20Demo-10b981?style=for-the-badge&logo=netlify&logoColor=white" alt="Launch the SafeLock live demo" height="48" />
+</a>
+&nbsp;
+<a href="https://github.com/ananthakrishnanr/SafeLock">
+  <img src="https://img.shields.io/badge/View%20on-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="View SafeLock on GitHub" height="48" />
+</a>
+
+<sub>Live at <a href="https://safelocks.netlify.app/">safelocks.netlify.app</a></sub>
+
+<br />
 
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
 ![Built with](https://img.shields.io/badge/built%20with-React%20%2B%20Tailwind-38bdf8)
 ![Course](https://img.shields.io/badge/course-24CYS104-8b5cf6)
 ![Self--tests](https://img.shields.io/badge/self--tests-9%20passing-10b981)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+
+</div>
 
 ---
 
@@ -35,6 +53,8 @@
 ## Overview
 
 **SafeLock** is a **digital combination lock built purely from logic gates and D flip-flops**, plus a web app that simulates it and teaches how it works.
+
+> 👉 **No install needed:** [open the live demo](https://safelocks.netlify.app/) and press **B → D → A → C**.
 
 You press a 4-button sequence on a keypad (**A, B, C, D**). The default code is **B → D → A → C**.
 
@@ -254,8 +274,8 @@ Turns the four one-hot button wires into a 2-bit code.
 
 ### 5. Lock / alarm outputs
 ```
-UNLOCK   = AND(Q2, NOT Q0)        (state 100)
-ALARM    = AND(Q2, Q0)            (state 101)
+UNLOCK       = AND(Q2, NOT Q0)    (state 100)
+ALARM        = AND(Q2, Q0)        (state 101)
 Strike 1 LED = OR(W1, W0)
 Strike 2 LED = W1
 Strike 3 LED = AND(W1, W0)
@@ -268,10 +288,10 @@ Strike 3 LED = AND(W1, W0)
 Definitions:
 
 ```
-M    = MATCH
-ACT  = NOT(Q2)                 (lock is still checking digits)
-L2   = W1 · NOT(W0)            (exactly two strikes so far)
-wrong = ACT · NOT(M)           (a wrong press this clock)
+M     = MATCH
+ACT   = NOT(Q2)                 (lock is still checking digits)
+L2    = W1 · NOT(W0)            (exactly two strikes so far)
+wrong = ACT · NOT(M)            (a wrong press this clock)
 ```
 
 State flip-flops:
@@ -299,6 +319,8 @@ Hand-traced against every transition in the state table (all correct advances, r
 ---
 
 ## The simulator app
+
+> 🚀 **Try it now:** [safelocks.netlify.app](https://safelocks.netlify.app/)
 
 ### Main lock card
 | Control | Behaviour |
@@ -384,7 +406,7 @@ All nine must pass.
 
 ## Tech stack and project structure
 
-**Stack:** React + TypeScript, Tailwind CSS, `lucide-react` icons, **Poppins** (UI text) and **JetBrains Mono** (bits and equations). Created with Google AI Studio.
+**Stack:** React + TypeScript, Tailwind CSS, `lucide-react` icons, **Poppins** (UI text) and **JetBrains Mono** (bits and equations). Created with Google AI Studio and deployed on Netlify.
 
 The gate logic is **pure TypeScript with zero React dependencies**, so it can be tested and reasoned about on its own.
 
@@ -417,6 +439,18 @@ The gate logic is **pure TypeScript with zero React dependencies**, so it can be
 ---
 
 ## Getting started
+
+### Option 1: use the live demo
+
+<div align="center">
+
+<a href="https://safelocks.netlify.app/">
+  <img src="https://img.shields.io/badge/%E2%96%B6%20Open%20SafeLock-safelocks.netlify.app-8b5cf6?style=for-the-badge&logo=netlify&logoColor=white" alt="Open SafeLock in your browser" height="44" />
+</a>
+
+</div>
+
+### Option 2: run it locally
 
 **Prerequisites:** Node.js 18+ and npm.
 
@@ -473,13 +507,13 @@ The design maps directly onto standard **74HC** logic. A suggested parts list:
 |---|---|
 | NOT gates | 74HC04 |
 | AND gates | 74HC08 (2-input), 74HC11 (3-input) |
-| OR gates | 74HC32 |
+| OR gates | 74HC32 (2-input); build the 4-input ORs as small trees, or use a 74HC4075 (triple 3-input OR) |
 | XOR gates | 74HC86 |
 | XNOR | 74HC86 followed by a NOT, or a dedicated XNOR part |
 | D flip-flops (×5) | 74HC74 (dual D flip-flop), 3 chips |
 | Inputs | 4 push buttons, each **debounced** (RC + Schmitt trigger such as 74HC14, or an SR latch) |
 | Outputs | LEDs with resistors for UNLOCK, ALARM, and 3 strikes; optional buzzer |
-| Reset | Push button wired to the flip-flop clear inputs |
+| Reset | Push button wired to the flip-flop clear inputs (the 74HC74 clear pin is **active low**, so use a pull-up resistor and have the button pull it to ground) |
 
 Notes:
 - Buttons **must be debounced**, otherwise one press can generate several clock edges.
@@ -490,12 +524,12 @@ Notes:
 
 ## Known limitations and future work
 
-- **Unused states `110` / `111`.** They cannot be reached normally, but a power glitch could land the machine there and freeze it. A fix is to route both to `LOCKOUT` or `S0`, and to add `NOT Q1` to the `UNLOCK` decode so `110` never lights the unlock LED.
+- **Unused states `110` / `111`.** They cannot be reached normally, but a power glitch could land the machine there. With the current equations they do **not** freeze: `110` lights the UNLOCK LED immediately (since `UNLOCK = Q2 · NOT Q0`) and drops into `100` (UNLOCK) on the next key press, while `111` drops into `101` (LOCKOUT). A fix is to change the `Q0` equation to `Q0⁺ = Q2 · (Q1 + Q0) + ACT · ( M · NOT(Q0) + NOT(M) · L2 )` so both illegal states fall into LOCKOUT, and to decode `UNLOCK = Q2 · NOT Q1 · NOT Q0` so `110` never lights the unlock LED.
 - **Simultaneous presses.** The OR-based encoder merges two held buttons into a wrong code. An "exactly one button" check would ignore multi-press.
 - **Strikes are cumulative.** A consecutive-wrong-attempts variant is an alternative design.
 - **K-map write-up.** The equations are verified against the state table; a full K-map derivation document is a planned addition under `docs/`.
 - **Logisim / Digital model.** A schematic rebuild of the circuit for classroom use.
-- **Guest/timeout features.** A lockout timer instead of admin-only reset.
+- **Lockout timer.** A timed lockout instead of admin-only reset.
 
 ---
 
@@ -534,13 +568,16 @@ The encoder, MUX, and comparator still compute, but `ACT = NOT(Q2) = 0` blocks t
 **Is this real hardware?**
 It is a simulation of a gate-level design that could be built from 74HC chips with debounced buttons.
 
+**Where can I try it?**
+At [safelocks.netlify.app](https://safelocks.netlify.app/). No install or sign-up is needed.
+
 ---
 
 ## Contributing, license, and credits
 
 Issues and pull requests are welcome. If you change anything in `src/logic/`, please make sure all **9 self-tests** still pass.
 
-**License:** MIT 
+**License:** MIT
 
 **Author:** Ananthakrishnan R · Department of CYS, AVV Chennai
 
@@ -548,3 +585,13 @@ Issues and pull requests are welcome. If you change anything in `src/logic/`, pl
 - Course: **24CYS104, Computer Hardware and System Essentials**
 - Built with React, Tailwind CSS, Lucide icons, Poppins, and JetBrains Mono
 - Prototyped in Google AI Studio
+
+<div align="center">
+
+<br />
+
+<a href="https://safelocks.netlify.app/">
+  <img src="https://img.shields.io/badge/%F0%9F%94%90%20Try%20SafeLock-Live%20Demo-10b981?style=for-the-badge&logo=netlify&logoColor=white" alt="Try the SafeLock live demo" height="40" />
+</a>
+
+</div>
